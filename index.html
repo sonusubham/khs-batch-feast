@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuspangi High School 2013 Batch | ANNUAL FEAST 2026 🍗🎉</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Funky Festive Fonts: Fredoka, Syne, and Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #18181b;
+      --magenta: #ff3ea5;
+      --lime: #a3e635;
+      --cyan: #22d3ee;
+      --yellow: #fde047;
+      --tangerine: #fb923c;
+      --grape: #7e22ce;
+      --cream: #fff9ec;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      background-image:
+        radial-gradient(#ff3ea5 1.35px, transparent 1.35px),
+        radial-gradient(#22d3ee 1.35px, #fff9ec 1.35px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .font-display {
+      font-family: 'Syne', 'Fredoka', sans-serif;
+    }
+
+    .font-fun {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Neo-Brutalist Hard Borders & Offset Shadows */
+    .brutal-card {
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .brutal-card-sm {
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .brutal-btn {
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .brutal-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .brutal-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    /* Interactive Date Option Tile */
+    .date-tile {
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: all 0.14s ease;
+    }
+
+    .date-tile:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .date-tile.selected {
+      background-color: #a3e635;
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    /* Confetti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Custom Scrollbar for Code Snippet */
+    pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #ffdd4a;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-yellow-300 selection:text-zinc-900">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Top Utility & GitHub Pages Sync Strip -->
+  <div class="bg-[#3b0764] text-amber-50 border-b-4 border-zinc-950 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Live Storage Mode Badge -->
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
+        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-[#a3e635] animate-ping"></span>
+        <span id="sync-status-label" class="tracking-wide text-cyan-200">DEMO / LOCAL MODE (Browser Storage)</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button
+          id="open-sync-drawer-btn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-[#fde047] hover:bg-[#a3e635] text-zinc-950 font-extrabold text-xs border-2 border-zinc-950 shadow-[2px_2px_0px_#22d3ee] active:translate-y-0.5 transition cursor-pointer flex items-center gap-1.5"
+        >
+          <span>🔗 Connect Shared Live Sheet (Free for GitHub Pages)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible Zero-DB Google Sheets Sync Drawer -->
+  <section id="sync-drawer" class="hidden bg-indigo-950 text-white border-b-4 border-zinc-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-lg bg-emerald-400 text-zinc-950 font-extrabold text-xs uppercase tracking-wider mb-1.5">
+            100% Free • Zero Backend Server • Works on GitHub Pages
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-yellow-300">
+            Share Live Votes Across All Friends' Phones!
+          </h2>
+          <p class="text-xs sm:text-sm text-indigo-100 mt-1 max-w-3xl leading-relaxed">
+            GitHub Pages hosts static HTML files. To let every friend opening your WhatsApp link see everyone else's votes in real time, connect a free <strong>Google Sheet via Google Apps Script</strong> below—then click <strong>"Copy Magic Share Link"</strong> to share the pre-configured URL!
+          </p>
+        </div>
+        <button
+          id="close-sync-drawer-btn"
+          type="button"
+          aria-label="Close sync setup"
+          class="p-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white border-2 border-indigo-700 cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Paste Web App URL & Share Link Generator -->
+        <div class="lg:col-span-5 bg-indigo-900/80 border-2 border-indigo-400/40 rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <label for="apps-script-url-input" class="block text-xs font-extrabold uppercase tracking-wider text-yellow-300">
+              1. Paste Deployed Google Apps Script Web App URL
+            </label>
+            <input
+              id="apps-script-url-input"
+              type="url"
+              placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border-2 border-indigo-400 text-sm text-white placeholder-indigo-400 focus:outline-none focus:border-yellow-300"
+            />
+            <div class="flex flex-wrap gap-2">
+              <button
+                id="connect-sheet-btn"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-xs border-2 border-zinc-950 shadow-[3px_3px_0px_#09090b] cursor-pointer"
+              >
+                🚀 Connect &amp; Sync Live
+              </button>
+              <button
+                id="disconnect-sheet-btn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-indigo-100 font-bold text-xs border-2 border-indigo-600 cursor-pointer"
+              >
+                Use Local Mode
+              </button>
+            </div>
+          </div>
+
+          <!-- Magic Shareable URL Box -->
+          <div class="pt-4 border-t border-indigo-700/80 space-y-2">
+            <p class="text-xs font-bold text-emerald-300">
+              2. Shareable Link for Friends (Auto-connects their browser!):
+            </p>
+            <div class="flex items-center gap-2">
+              <input
+                id="magic-share-url"
+                type="text"
+                readonly
+                value="Connect a Script URL above to generate your WhatsApp share link..."
+                class="w-full px-3 py-2 rounded-xl bg-zinc-950/90 border border-indigo-500 text-xs text-indigo-200 font-mono truncate"
+              />
+              <button
+                id="copy-share-link-btn"
+                type="button"
+                class="px-3 py-2 rounded-xl bg-yellow-300 hover:bg-yellow-400 text-zinc-950 font-extrabold text-xs border-2 border-zinc-950 shrink-0 cursor-pointer"
+              >
+                Copy Link
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Copyable Google Apps Script Code -->
+        <div class="lg:col-span-7 bg-zinc-950 border-2 border-indigo-400/40 rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                3-Minute Setup: Google Sheet &rarr; Extensions &rarr; Apps Script
+              </h3>
+              <p class="text-xs text-zinc-400 mt-0.5">
+                Paste this code &rarr; Click <strong>Deploy &rarr; New deployment &rarr; Web app</strong> &rarr; Execute as: <em>Me</em> &rarr; Who has access: <em>Anyone</em>.
+              </p>
+            </div>
+            <button
+              id="copy-script-code-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-yellow-300 hover:bg-yellow-400 text-zinc-950 font-extrabold text-xs border-2 border-zinc-950 cursor-pointer shrink-0"
+            >
+              📋 Copy Apps Script
+            </button>
+          </div>
+          <pre id="apps-script-code" class="text-xs font-mono text-emerald-200 bg-zinc-900 p-3.5 rounded-xl border border-zinc-800 overflow-x-auto leading-relaxed max-h-48">function doGet() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const rows = sheet.getDataRange().getValues();
+  const votes = rows.slice(1).map(r => ({
+    id: r[0],
+    name: r[1],
+    dates: JSON.parse(r[2] || '[]'),
+    craving: r[3],
+    createdAt: r[4]
+  })).reverse();
+  return ContentService.createTextOutput(JSON.stringify(votes))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['id', 'name', 'dates', 'craving', 'createdAt']);
+  }
+  sheet.appendRow([
+    data.id,
+    data.name,
+    JSON.stringify(data.dates),
+    data.craving,
+    data.createdAt
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+
+    <!-- 1. FUNKY FESTIVE HERO HEADER -->
+    <header class="brutal-card rounded-3xl bg-gradient-to-br from-[#ff3ea5] via-[#fb7185] to-[#fb923c] text-zinc-950 p-6 sm:p-10 relative overflow-hidden">
+      <!-- Decorative Floating Stickers -->
+      <div class="hidden sm:flex items-center justify-center w-16 h-16 rounded-2xl bg-[#a3e635] border-3 border-zinc-950 shadow-[4px_4px_0px_#18181b] text-3xl absolute top-6 right-8 rotate-12 select-none">
+        🍗
+      </div>
+      <div class="hidden md:flex items-center justify-center w-14 h-14 rounded-full bg-[#22d3ee] border-3 border-zinc-950 shadow-[4px_4px_0px_#18181b] text-2xl absolute bottom-6 right-28 -rotate-12 select-none">
+        🥳
+      </div>
+      <div class="hidden lg:flex items-center justify-center px-3 py-1.5 rounded-xl bg-[#fde047] border-3 border-zinc-950 shadow-[4px_4px_0px_#18181b] font-fun font-extrabold text-xs uppercase tracking-wider absolute top-28 right-10 -rotate-6 select-none">
+        🎓 Class of 2013
+      </div>
+
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex flex-wrap items-center gap-2">
+          <span class="px-3.5 py-1 rounded-full bg-[#22d3ee] border-2 border-zinc-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-[2px_2px_0px_#18181b]">
+            ✨ SQUAD REUNION &amp; MEGA FEAST
+          </span>
+          <span class="px-3 py-1 rounded-full bg-white border-2 border-zinc-950 font-bold text-xs shadow-[2px_2px_0px_#18181b]">
+            📍 Dec 2026 – Jan 2027
+          </span>
+        </div>
+
+        <!-- Prominent School & Batch Heading -->
+        <div class="space-y-2">
+          <div class="inline-block bg-[#fde047] border-3 border-zinc-950 rounded-2xl px-4 py-2 shadow-[5px_5px_0px_#18181b] -rotate-1">
+            <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-950 leading-tight">
+              🎓 Kuspangi High School 2013 Batch
+            </h1>
+          </div>
+
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-white drop-shadow-[3px_3px_0px_#18181b]">
+            ANNUAL FEAST 2026 🍕🔥
+          </h2>
+        </div>
+
+        <p class="font-fun text-base sm:text-xl font-semibold text-zinc-950 bg-[#a3e635] inline-block px-4 py-1.5 rounded-2xl border-2 border-zinc-950 shadow-[3px_3px_0px_#18181b]">
+          13 years of friendship — pick your date, lock the feast, bring the appetite!
+        </p>
+
+        <!-- Live Stats Strip inside Hero -->
+        <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl">
+          <div class="bg-[#22d3ee] rounded-2xl border-3 border-zinc-950 p-4 shadow-[4px_4px_0px_#18181b] flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-white border-2 border-zinc-950 flex items-center justify-center text-2xl shrink-0">
+              🙌
+            </div>
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-900">Total Batch Votes</p>
+              <p id="hero-total-voters" class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950">0 Friends</p>
+            </div>
+          </div>
+
+          <div class="bg-[#fde047] rounded-2xl border-3 border-zinc-950 p-4 shadow-[4px_4px_0px_#18181b] flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-[#ff3ea5] text-white border-2 border-zinc-950 flex items-center justify-center text-2xl shrink-0">
+              🏆
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-zinc-800">Currently Winning Date</p>
+              <p id="hero-leading-date" class="font-fun text-lg sm:text-xl font-bold text-zinc-950 truncate">
+                Loading...
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Grid: Voting Form (Left) + Live Poll Leaderboard & Feed (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- 2. LEFT COLUMN: DATE SLOT VOTING FORM -->
+      <section class="lg:col-span-5 brutal-card rounded-3xl bg-[#ecfeff] p-6 sm:p-7 space-y-5">
+        <div class="flex items-center justify-between gap-2 border-b-2 border-dashed border-zinc-400 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#c026d3]">Step 1 • Cast Your Vote</span>
+            <h2 class="font-display text-2xl font-extrabold text-zinc-950">When Are You Free?</h2>
+          </div>
+          <span class="text-3xl">🗳️</span>
+        </div>
+
+        <form id="vote-form" class="space-y-5" novalidate>
+          <!-- Friend's Name -->
+          <div>
+            <label for="voter-name" class="block text-xs font-extrabold uppercase tracking-wider text-zinc-800 mb-1.5">
+              Your Name / School Nickname <span class="text-rose-600">*</span>
+            </label>
+            <input
+              id="voter-name"
+              type="text"
+              maxlength="40"
+              required
+              placeholder="e.g., Rohan, Priya, Captain..."
+              class="w-full px-4 py-3 rounded-2xl bg-white border-2.5 border-zinc-950 text-sm font-bold text-zinc-950 placeholder-zinc-400 focus:outline-none focus:bg-[#fef08a] focus:shadow-[3px_3px_0px_#18181b] transition"
+            />
+          </div>
+
+          <!-- Interactive Multi-Select Date Slot Cards -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-zinc-800">
+                Pick Convenient Date(s) <span class="text-rose-600">*</span>
+              </label>
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-[#ff3ea5] text-white border border-zinc-950">
+                Multi-select enabled!
+              </span>
+            </div>
+
+            <div id="date-options-list" class="space-y-2.5">
+              <!-- Date tiles injected dynamically by JS -->
+            </div>
+
+            <!-- Suggest a Custom Date Option -->
+            <div class="mt-3 pt-3 border-t-2 border-dashed border-zinc-300">
+              <label for="custom-date-input" class="block text-xs font-bold text-zinc-700 mb-1.5">
+                ➕ Or suggest another date slot:
+              </label>
+              <div class="flex gap-2">
+                <input
+                  id="custom-date-input"
+                  type="text"
+                  maxlength="36"
+                  placeholder="e.g., Sat, Jan 2, 2027"
+                  class="flex-1 px-3.5 py-2 rounded-xl border-2 border-zinc-950 text-xs font-bold bg-white focus:bg-[#fef08a] focus:outline-none"
+                />
+                <button
+                  id="add-custom-date-btn"
+                  type="button"
+                  class="px-3.5 py-2 rounded-xl bg-[#fde047] hover:bg-[#a3e635] text-zinc-950 font-extrabold text-xs border-2 border-zinc-950 shadow-[2px_2px_0px_#18181b] active:translate-y-0.5 cursor-pointer shrink-0"
+                >
+                  + Add
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Food / Vibe Craving -->
+          <div>
+            <label for="voter-craving" class="block text-xs font-extrabold uppercase tracking-wider text-zinc-800 mb-1.5">
+              Food Craving / School Memory Note <span class="text-zinc-500 font-semibold">(Optional)</span>
+            </label>
+            <input
+              id="voter-craving"
+              type="text"
+              maxlength="90"
+              placeholder="e.g., Mutton Biryani, BBQ & Music, Backbenchers reunion!"
+              class="w-full px-4 py-2.5 rounded-2xl bg-white border-2.5 border-zinc-950 text-sm font-medium text-zinc-950 placeholder-zinc-400 focus:outline-none focus:bg-[#fef08a] transition"
+            />
+          </div>
+
+          <!-- Inline Validation Error -->
+          <div id="form-error-box" class="hidden p-3 rounded-2xl bg-rose-200 border-2 border-zinc-950 text-xs font-bold text-rose-950"></div>
+
+          <!-- Submit CTA Button -->
+          <button
+            id="submit-vote-btn"
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-2xl bg-[#a3e635] hover:bg-[#84cc16] text-zinc-950 font-display text-base sm:text-lg font-extrabold tracking-wide brutal-btn flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span id="submit-vote-label">LOCK MY FEAST DATES! 🎉</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- 3 & 4. RIGHT COLUMN: LIVE POLL LEADERBOARD + FRIEND RESPONSES WALL -->
+      <div class="lg:col-span-7 space-y-8">
+
+        <!-- LIVE POLL LEADERBOARD -->
+        <section class="brutal-card rounded-3xl bg-white p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-zinc-300 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#7e22ce]">Step 2 • Live Batch Consensus</span>
+              <h2 class="font-display text-2xl font-extrabold text-zinc-950">Live Date Leaderboard</h2>
+            </div>
+            <button
+              id="refresh-poll-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-[#22d3ee] hover:bg-[#fde047] text-zinc-950 font-extrabold text-xs border-2 border-zinc-950 shadow-[3px_3px_0px_#18181b] active:translate-y-0.5 transition cursor-pointer flex items-center gap-1.5"
+            >
+              <span id="refresh-spin">🔄</span>
+              <span>Refresh Results</span>
+            </button>
+          </div>
+
+          <!-- Ranked Date Bars Container -->
+          <div id="leaderboard-list" class="space-y-4">
+            <!-- Ranked date cards injected here -->
+          </div>
+        </section>
+
+        <!-- WHO'S COMING / FRIEND FEED -->
+        <section class="brutal-card rounded-3xl bg-gradient-to-br from-[#fde047] via-[#fef08a] to-[#bef264] p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-zinc-950/20 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-800">2013 Batch Wall</span>
+              <h2 class="font-display text-2xl font-extrabold text-zinc-950">Who's Coming &amp; Cravings</h2>
+            </div>
+
+            <!-- Export & Demo Reset Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="export-csv-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-[#22d3ee] text-zinc-950 font-extrabold text-xs border-2 border-zinc-950 shadow-[2px_2px_0px_#18181b] cursor-pointer transition"
+              >
+                📥 Export CSV
+              </button>
+              <button
+                id="reset-demo-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl bg-[#3b0764] hover:bg-zinc-900 text-white font-bold text-xs border-2 border-zinc-950 shadow-[2px_2px_0px_#fff] cursor-pointer transition"
+              >
+                ↺ Reset Demo
+              </button>
+            </div>
+          </div>
+
+          <!-- Friend Cards Grid -->
+          <div id="friends-feed-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Friend vote cards injected here -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Festive Footer -->
+  <footer class="border-t-4 border-zinc-950 bg-[#3b0764] text-amber-50 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold">
+      <p class="text-[#fde047]">🎓 Kuspangi High School 2013 Batch • ANNUAL FEAST 2026 🎉</p>
+      <p class="text-cyan-200">Share the link on our batch WhatsApp group &amp; lock the highest-voted date!</p>
+    </div>
+  </footer>
+
+  <!-- Interactive App & Confetti Script -->
+  <script>
+    /**
+     * Optional: Paste your deployed Google Apps Script '/exec' URL below to permanently
+     * connect all visitors without needing '?api=' in the URL!
+     */
+    const DEFAULT_API_URL = '';
+
+    /**
+     * Storage Keys & Default Festive Date Slots
+     */
+    const VOTES_STORAGE_KEY = 'annual_feast_2026_votes_v1';
+    const CUSTOM_DATES_KEY = 'annual_feast_2026_custom_dates_v1';
+    const API_URL_STORAGE_KEY = 'annual_feast_2026_api_url_v1';
+
+    const DEFAULT_DATE_SLOTS = [
+      { id: 'dec-19', label: 'Sat, Dec 19, 2026', tag: 'Pre-Holiday Kickoff' },
+      { id: 'dec-20', label: 'Sun, Dec 20, 2026', tag: 'Lazy Sunday Feast' },
+      { id: 'dec-25', label: 'Fri, Dec 25, 2026', tag: 'Christmas Special 🎄' },
+      { id: 'dec-27', label: 'Sun, Dec 27, 2026', tag: 'Year-End Weekend' },
+      { id: 'jan-01', label: 'Thu, Jan 1, 2027', tag: 'New Year Bash 🎆' }
+    ];
+
+    /**
+     * Realistic Starter Sample Votes so the poll looks lively out-of-the-box
+     */
+    const DEMO_VOTES = [
+      {
+        id: 'demo-1',
+        name: 'Aarav',
+        dates: ['Fri, Dec 25, 2026', 'Sun, Dec 27, 2026'],
+        craving: 'Hyderabadi Mutton Biryani & Kebabs 🔥',
+        createdAt: new Date(Date.now() - 1000 * 60 * 140).toISOString(),
+        isDemo: true
+      },
+      {
+        id: 'demo-2',
+        name: 'Sneha',
+        dates: ['Fri, Dec 25, 2026', 'Thu, Jan 1, 2027'],
+        craving: 'Christmas plum cake + bonfire music!',
+        createdAt: new Date(Date.now() - 1000 * 60 * 85).toISOString(),
+        isDemo: true
+      },
+      {
+        id: 'demo-3',
+        name: 'Vikram',
+        dates: ['Sun, Dec 20, 2026', 'Fri, Dec 25, 2026'],
+        craving: 'Tandoori platter & chilled mocktails',
+        createdAt: new Date(Date.now() - 1000 * 60 * 42).toISOString(),
+        isDemo: true
+      },
+      {
+        id: 'demo-4',
+        name: 'Ananya',
+        dates: ['Sat, Dec 19, 2026', 'Sun, Dec 27, 2026'],
+        craving: 'Anything delicious—just lock the date!',
+        createdAt: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
+        isDemo: true
+      }
+    ];
+
+    /**
+     * Application State
+     */
+    const state = {
+      votes: [],
+      selectedDates: new Set(),
+      customDateLabels: [],
+      apiUrl: ''
+    };
+
+    /**
+     * DOM References
+     */
+    const els = {
+      syncDot: document.getElementById('sync-dot'),
+      syncStatusLabel: document.getElementById('sync-status-label'),
+      openSyncDrawerBtn: document.getElementById('open-sync-drawer-btn'),
+      closeSyncDrawerBtn: document.getElementById('close-sync-drawer-btn'),
+      syncDrawer: document.getElementById('sync-drawer'),
+      appsScriptUrlInput: document.getElementById('apps-script-url-input'),
+      connectSheetBtn: document.getElementById('connect-sheet-btn'),
+      disconnectSheetBtn: document.getElementById('disconnect-sheet-btn'),
+      magicShareUrl: document.getElementById('magic-share-url'),
+      copyShareLinkBtn: document.getElementById('copy-share-link-btn'),
+      copyScriptCodeBtn: document.getElementById('copy-script-code-btn'),
+      appsScriptCode: document.getElementById('apps-script-code'),
+
+      heroTotalVoters: document.getElementById('hero-total-voters'),
+      heroLeadingDate: document.getElementById('hero-leading-date'),
+
+      voteForm: document.getElementById('vote-form'),
+      voterName: document.getElementById('voter-name'),
+      dateOptionsList: document.getElementById('date-options-list'),
+      customDateInput: document.getElementById('custom-date-input'),
+      addCustomDateBtn: document.getElementById('add-custom-date-btn'),
+      voterCraving: document.getElementById('voter-craving'),
+      formErrorBox: document.getElementById('form-error-box'),
+      submitVoteBtn: document.getElementById('submit-vote-btn'),
+      submitVoteLabel: document.getElementById('submit-vote-label'),
+
+      leaderboardList: document.getElementById('leaderboard-list'),
+      friendsFeedGrid: document.getElementById('friends-feed-grid'),
+      refreshPollBtn: document.getElementById('refresh-poll-btn'),
+      refreshSpin: document.getElementById('refresh-spin'),
+      exportCsvBtn: document.getElementById('export-csv-btn'),
+      resetDemoBtn: document.getElementById('reset-demo-btn'),
+      toastContainer: document.getElementById('toast-container'),
+      confettiCanvas: document.getElementById('confetti-canvas')
+    };
+
+    /**
+     * Escape HTML safely
+     */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Non-blocking Neo-Brutalist Toast Notification
+     */
+    function showToast(message, tone = 'yellow') {
+      const tones = {
+        yellow: 'bg-yellow-300 text-zinc-950',
+        green: 'bg-emerald-300 text-zinc-950',
+        coral: 'bg-[#ff5e5b] text-white'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-3 border-zinc-950 shadow-[4px_4px_0px_#18181b] text-xs sm:text-sm font-extrabold transition-all duration-300 transform translate-y-2 opacity-0 ${tones[tone] || tones.yellow}`;
+      toast.textContent = message;
+      els.toastContainer.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /**
+     * Confetti Burst Animation on Vote Submission
+     */
+    function launchConfetti() {
+      const canvas = els.confettiCanvas;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ff5e5b', '#ffdd4a', '#4ade80', '#a855f7', '#38bdf8', '#18181b'];
+      const particles = Array.from({ length: 95 }, () => ({
+        x: canvas.width * (0.2 + Math.random() * 0.6),
+        y: canvas.height * 0.55,
+        vx: (Math.random() - 0.5) * 16,
+        vy: -Math.random() * 16 - 5,
+        size: Math.random() * 9 + 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 14
+      }));
+
+      let frame = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.45; // gravity
+          p.rotation += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+
+        frame++;
+        if (frame < 110) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /**
+     * Relative Time Formatter
+     */
+    function timeAgo(isoString) {
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return 'Just now';
+      const diff = Math.floor((Date.now() - date.getTime()) / 1000);
+      if (diff < 60) return 'Just now';
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+      return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+
+    /**
+     * Resolve Remote API URL from ?api= Query Param or localStorage
+     */
+    function resolveInitialApiUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const queryApi = params.get('api');
+      if (queryApi && queryApi.trim().startsWith('http')) {
+        const cleanUrl = queryApi.trim();
+        localStorage.setItem(API_URL_STORAGE_KEY, cleanUrl);
+        return cleanUrl;
+      }
+      return localStorage.getItem(API_URL_STORAGE_KEY) || DEFAULT_API_URL || '';
+    }
+
+    /**
+     * Update Top Sync Status Strip & Shareable URL Input
+     */
+    function updateSyncUI() {
+      els.appsScriptUrlInput.value = state.apiUrl;
+
+      if (state.apiUrl) {
+        els.syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping';
+        els.syncStatusLabel.textContent = 'LIVE SHARED SHEET CONNECTED (All Friends Synced!)';
+        const shareUrl = new URL(window.location.href.split('?')[0]);
+        shareUrl.searchParams.set('api', state.apiUrl);
+        els.magicShareUrl.value = shareUrl.toString();
+      } else {
+        els.syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        els.syncStatusLabel.textContent = 'DEMO / LOCAL MODE (Browser Storage)';
+        els.magicShareUrl.value = 'Connect a Script URL above to generate your WhatsApp share link...';
+      }
+    }
+
+    /**
+     * Load/Save Local Votes & Custom Dates
+     */
+    function loadLocalVotes() {
+      try {
+        const raw = localStorage.getItem(VOTES_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(DEMO_VOTES));
+          return [...DEMO_VOTES];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEMO_VOTES];
+      } catch {
+        return [...DEMO_VOTES];
+      }
+    }
+
+    function saveLocalVotes(votes) {
+      try {
+        localStorage.setItem(VOTES_STORAGE_KEY, JSON.stringify(votes));
+      } catch (err) {
+        console.error('localStorage save error:', err);
+      }
+    }
+
+    function loadCustomDates() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_DATES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCustomDates(labels) {
+      try {
+        localStorage.setItem(CUSTOM_DATES_KEY, JSON.stringify(labels));
+      } catch (err) {
+        console.error('Custom dates save error:', err);
+      }
+    }
+
+    /**
+     * Build Complete List of Date Slots (Default + Custom + Any from Votes)
+     */
+    function getAllDateSlots() {
+      const slotMap = new Map();
+
+      DEFAULT_DATE_SLOTS.forEach((slot) => {
+        slotMap.set(slot.label, { label: slot.label, tag: slot.tag });
+      });
+
+      state.customDateLabels.forEach((label) => {
+        if (!slotMap.has(label)) {
+          slotMap.set(label, { label, tag: 'Squad Suggestion ✨' });
+        }
+      });
+
+      state.votes.forEach((vote) => {
+        (vote.dates || []).forEach((label) => {
+          if (!slotMap.has(label)) {
+            slotMap.set(label, { label, tag: 'Squad Suggestion ✨' });
+          }
+        });
+      });
+
+      return Array.from(slotMap.values());
+    }
+
+    /**
+     * Render Interactive Date Selection Cards in Voting Form
+     */
+    function renderDateOptions() {
+      const slots = getAllDateSlots();
+
+      els.dateOptionsList.innerHTML = slots
+        .map((slot) => {
+          const isChecked = state.selectedDates.has(slot.label);
+          return `
+            <label class="date-tile ${isChecked ? 'selected' : 'bg-white'} rounded-2xl p-3.5 flex items-center justify-between gap-3 cursor-pointer select-none">
+              <div class="flex items-center gap-3 min-w-0">
+                <input
+                  type="checkbox"
+                  value="${escapeHtml(slot.label)}"
+                  ${isChecked ? 'checked' : ''}
+                  class="date-checkbox w-5 h-5 accent-zinc-950 rounded cursor-pointer shrink-0"
+                />
+                <div class="min-w-0">
+                  <p class="font-fun text-sm sm:text-base font-bold text-zinc-950 truncate">${escapeHtml(slot.label)}</p>
+                  <p class="text-[11px] font-bold text-zinc-600">${escapeHtml(slot.tag)}</p>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl border-2 border-zinc-950 ${isChecked ? 'bg-[#ff3ea5] text-white' : 'bg-[#fef08a] text-zinc-900'} shrink-0">
+                ${isChecked ? '✓ PICKED' : 'PICK'}
+              </span>
+            </label>
+          `;
+        })
+        .join('');
+
+      // Bind checkbox toggle events
+      document.querySelectorAll('.date-checkbox').forEach((checkbox) => {
+        checkbox.addEventListener('change', (e) => {
+          const val = e.target.value;
+          if (e.target.checked) {
+            state.selectedDates.add(val);
+          } else {
+            state.selectedDates.delete(val);
+          }
+          renderDateOptions();
+        });
+      });
+    }
+
+    /**
+     * Render Ranked Live Poll Leaderboard & Hero Winning Callout
+     */
+    function renderLeaderboard() {
+      const slots = getAllDateSlots();
+      const totalVoters = state.votes.length;
+
+      // Tally votes and voter names per date slot
+      const tallied = slots.map((slot) => {
+        const votersForDate = state.votes
+          .filter((v) => Array.isArray(v.dates) && v.dates.includes(slot.label))
+          .map((v) => v.name);
+        return {
+          ...slot,
+          count: votersForDate.length,
+          voters: votersForDate
+        };
+      });
+
+      // Sort highest votes first
+      tallied.sort((a, b) => b.count - a.count);
+
+      const topCount = tallied.length > 0 ? tallied[0].count : 0;
+
+      // Update Hero Metrics
+      els.heroTotalVoters.textContent = `${totalVoters} ${totalVoters === 1 ? 'Friend' : 'Friends'}`;
+
+      if (topCount === 0) {
+        els.heroLeadingDate.textContent = 'No votes yet — be first!';
+      } else {
+        const winners = tallied.filter((t) => t.count === topCount);
+        els.heroLeadingDate.textContent =
+          winners.length === 1
+            ? `${winners[0].label} (${topCount} ${topCount === 1 ? 'vote' : 'votes'})`
+            : `Tie: ${winners.map((w) => w.label).join(' & ')} (${topCount} each)`;
+      }
+
+      const barColors = ['bg-[#a3e635]', 'bg-[#ff3ea5]', 'bg-[#22d3ee]', 'bg-[#fde047]', 'bg-[#fb923c]'];
+
+      els.leaderboardList.innerHTML = tallied
+        .map((item, idx) => {
+          const isLeader = topCount > 0 && item.count === topCount;
+          const pct = totalVoters > 0 ? Math.round((item.count / totalVoters) * 100) : 0;
+          const barColor = barColors[idx % barColors.length];
+
+          const voterChips =
+            item.voters.length > 0
+              ? item.voters
+                  .map(
+                    (name) =>
+                      `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white border-2 border-zinc-950 text-[11px] font-extrabold text-zinc-900 shadow-[1.5px_1.5px_0px_#18181b]">${escapeHtml(name)}</span>`
+                  )
+                  .join('')
+              : `<span class="text-xs font-medium text-zinc-400 italic">No votes yet — claim this slot!</span>`;
+
+          return `
+            <div class="rounded-2xl border-2.5 border-zinc-950 p-4 ${isLeader ? 'bg-gradient-to-r from-[#fef08a] to-[#ecfeff] shadow-[4px_4px_0px_#18181b]' : 'bg-zinc-50'} transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-fun text-base sm:text-lg font-bold text-zinc-950">${escapeHtml(item.label)}</span>
+                  ${
+                    isLeader
+                      ? `<span class="px-2.5 py-0.5 rounded-full bg-[#ff3ea5] text-white border-2 border-zinc-950 text-[11px] font-extrabold shadow-[2px_2px_0px_#18181b]">🏆 MOST POPULAR</span>`
+                      : ''
+                  }
+                </div>
+                <div class="text-right">
+                  <span class="font-display text-lg font-extrabold text-zinc-950">${item.count}</span>
+                  <span class="text-xs font-bold text-zinc-600"> ${item.count === 1 ? 'vote' : 'votes'} (${pct}%)</span>
+                </div>
+              </div>
+
+              <!-- Animated Neo-Brutalist Progress Bar -->
+              <div class="w-full h-5 rounded-xl bg-white border-2 border-zinc-950 overflow-hidden mb-3">
+                <div
+                  class="h-full ${barColor} border-r-2 border-zinc-950 transition-all duration-500 ease-out"
+                  style="width: ${pct}%"
+                ></div>
+              </div>
+
+              <!-- Voter Name Chips -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${voterChips}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Render Who's Coming / Friend Feed Cards
+     */
+    function renderFriendsFeed() {
+      if (state.votes.length === 0) {
+        els.friendsFeedGrid.innerHTML = `
+          <div class="sm:col-span-2 bg-white rounded-2xl border-2 border-dashed border-zinc-950 p-6 text-center">
+            <p class="font-fun text-base font-bold text-zinc-900">Nobody has locked their dates yet!</p>
+            <p class="text-xs text-zinc-600 mt-1">Use the form on the left to be the first on the board.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const cardAccents = ['bg-white', 'bg-[#ecfeff]', 'bg-[#fdf2f8]', 'bg-[#f7fee7]'];
+      const avatarColors = ['bg-[#ff3ea5] text-white', 'bg-[#22d3ee] text-zinc-950', 'bg-[#a3e635] text-zinc-950', 'bg-[#a855f7] text-white'];
+
+      els.friendsFeedGrid.innerHTML = state.votes
+        .map((vote, idx) => {
+          const bgClass = cardAccents[idx % cardAccents.length];
+          const avatarBg = avatarColors[idx % avatarColors.length];
+          const dateBadges = (vote.dates || [])
+            .map(
+              (d) =>
+                `<span class="inline-block px-2.5 py-0.5 rounded-lg bg-[#a3e635] border-2 border-zinc-950 text-[11px] font-extrabold text-zinc-950">${escapeHtml(d)}</span>`
+            )
+            .join('');
+
+          return `
+            <article class="${bgClass} rounded-2xl border-2.5 border-zinc-950 p-4 shadow-[4px_4px_0px_#18181b] flex flex-col justify-between gap-3">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl ${avatarBg} border-2 border-zinc-950 font-display font-extrabold text-sm flex items-center justify-center shrink-0">
+                      ${escapeHtml((vote.name || '?')[0].toUpperCase())}
+                    </div>
+                    <h3 class="font-fun text-base font-bold text-zinc-950 truncate">${escapeHtml(vote.name)}</h3>
+                  </div>
+                  <span class="text-[11px] font-bold text-zinc-500 shrink-0">${escapeHtml(timeAgo(vote.createdAt))}</span>
+                </div>
+
+                <!-- Chosen Dates -->
+                <div class="flex flex-wrap gap-1.5">
+                  ${dateBadges}
+                </div>
+
+                <!-- Optional Food Craving Note -->
+                ${
+                  vote.craving
+                    ? `<p class="text-xs font-semibold text-zinc-800 bg-white/90 border border-zinc-950/30 rounded-xl px-3 py-2">🍽️ "${escapeHtml(vote.craving)}"</p>`
+                    : ''
+                }
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] font-bold text-zinc-500 pt-1 border-t border-zinc-950/10">
+                <span>${vote.isDemo ? 'Sample Squad Vote' : state.apiUrl ? 'Synced Live' : 'Saved Locally'}</span>
+                ${
+                  !state.apiUrl
+                    ? `<button type="button" data-remove-id="${escapeHtml(vote.id)}" class="remove-vote-btn text-rose-600 hover:underline cursor-pointer">Remove</button>`
+                    : ''
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      document.querySelectorAll('.remove-vote-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-remove-id');
+          state.votes = state.votes.filter((v) => v.id !== id);
+          saveLocalVotes(state.votes);
+          renderAll();
+          showToast('Removed vote from local board.', 'yellow');
+        });
+      });
+    }
+
+    /**
+     * Render Entire UI
+     */
+    function renderAll() {
+      renderDateOptions();
+      renderLeaderboard();
+      renderFriendsFeed();
+    }
+
+    /**
+     * Fetch Votes from Shared Google Apps Script Endpoint or Local Storage
+     */
+    async function syncVotes() {
+      els.refreshSpin.classList.add('animate-spin');
+      try {
+        if (state.apiUrl) {
+          const res = await fetch(state.apiUrl, { method: 'GET' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : [];
+          state.votes = list.map((item, idx) => ({
+            id: item.id || `remote-${idx}`,
+            name: String(item.name || 'Friend'),
+            dates: Array.isArray(item.dates) ? item.dates : [],
+            craving: String(item.craving || ''),
+            createdAt: item.createdAt || new Date().toISOString()
+          }));
+        } else {
+          state.votes = loadLocalVotes();
+        }
+      } catch (err) {
+        console.error('Sync failed:', err);
+        showToast('Could not reach Shared Sheet. Showing local data.', 'coral');
+        state.votes = loadLocalVotes();
+      } finally {
+        els.refreshSpin.classList.remove('animate-spin');
+        renderAll();
+      }
+    }
+
+    /**
+     * Submit New Vote
+     */
+    async function submitVote(voteObj) {
+      els.submitVoteBtn.disabled = true;
+      els.submitVoteLabel.textContent = state.apiUrl ? 'SYNCING TO SQUAD SHEET...' : 'LOCKING DATES...';
+
+      try {
+        if (state.apiUrl) {
+          // text/plain prevents CORS preflight block on Google Apps Script Web Apps
+          const res = await fetch(state.apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(voteObj)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          launchConfetti();
+          showToast(`Woohoo ${voteObj.name}! Your dates are live for everyone! 🎉`, 'green');
+          await syncVotes();
+        } else {
+          state.votes = [voteObj, ...state.votes];
+          saveLocalVotes(state.votes);
+          launchConfetti();
+          renderAll();
+          showToast(`Locked in, ${voteObj.name}! Connect a Shared Sheet to sync across phones.`, 'green');
+        }
+      } catch (err) {
+        console.error('Submit error:', err);
+        state.votes = [voteObj, ...state.votes];
+        saveLocalVotes(state.votes);
+        launchConfetti();
+        renderAll();
+        showToast('Saved locally (remote sheet unreachable).', 'coral');
+      } finally {
+        els.submitVoteBtn.disabled = false;
+        els.submitVoteLabel.textContent = 'LOCK MY FEAST DATES! 🎉';
+      }
+    }
+
+    /**
+     * Event Listeners
+     */
+    // Add custom date slot
+    els.addCustomDateBtn.addEventListener('click', () => {
+      const raw = els.customDateInput.value.trim();
+      if (!raw) {
+        showToast('Type a custom date first (e.g., Sat, Jan 2, 2027).', 'yellow');
+        return;
+      }
+      const existing = getAllDateSlots().find((s) => s.label.toLowerCase() === raw.toLowerCase());
+      if (existing) {
+        state.selectedDates.add(existing.label);
+      } else {
+        state.customDateLabels.push(raw);
+        saveCustomDates(state.customDateLabels);
+        state.selectedDates.add(raw);
+      }
+      els.customDateInput.value = '';
+      renderDateOptions();
+      showToast(`Added & selected "${raw}"!`, 'green');
+    });
+
+    // Handle Vote Form Submit
+    els.voteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      els.formErrorBox.classList.add('hidden');
+
+      const name = els.voterName.value.trim();
+      const craving = els.voterCraving.value.trim();
+      const chosenDates = Array.from(state.selectedDates);
+
+      if (!name) {
+        els.formErrorBox.textContent = '⚠️ Please enter your name so your friends know who voted!';
+        els.formErrorBox.classList.remove('hidden');
+        els.voterName.focus();
+        return;
+      }
+
+      if (chosenDates.length === 0) {
+        els.formErrorBox.textContent = '⚠️ Pick at least one date slot that works for you!';
+        els.formErrorBox.classList.remove('hidden');
+        return;
+      }
+
+      const voteObj = {
+        id: `vote-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name,
+        dates: chosenDates,
+        craving,
+        createdAt: new Date().toISOString()
+      };
+
+      await submitVote(voteObj);
+
+      els.voteForm.reset();
+      state.selectedDates.clear();
+      renderDateOptions();
+    });
+
+    // Refresh poll results
+    els.refreshPollBtn.addEventListener('click', () => {
+      syncVotes();
+      showToast('Poll leaderboard refreshed!', 'yellow');
+    });
+
+    // Toggle Zero-DB Sync Drawer
+    els.openSyncDrawerBtn.addEventListener('click', () => {
+      els.syncDrawer.classList.toggle('hidden');
+    });
+    els.closeSyncDrawerBtn.addEventListener('click', () => {
+      els.syncDrawer.classList.add('hidden');
+    });
+
+    // Connect Shared Google Sheet URL
+    els.connectSheetBtn.addEventListener('click', async () => {
+      const url = els.appsScriptUrlInput.value.trim();
+      if (!url) {
+        showToast('Paste your Google Apps Script Web App URL first.', 'coral');
+        return;
+      }
+      try {
+        new URL(url);
+      } catch {
+        showToast('Invalid URL. Make sure it starts with https://', 'coral');
+        return;
+      }
+
+      state.apiUrl = url;
+      localStorage.setItem(API_URL_STORAGE_KEY, url);
+      updateSyncUI();
+      showToast('Connected! Syncing shared squad votes...', 'green');
+      await syncVotes();
+    });
+
+    // Disconnect Shared Sheet
+    els.disconnectSheetBtn.addEventListener('click', async () => {
+      state.apiUrl = '';
+      localStorage.removeItem(API_URL_STORAGE_KEY);
+      // Clean ?api= from address bar if present
+      const cleanUrl = window.location.href.split('?')[0];
+      window.history.replaceState({}, '', cleanUrl);
+      updateSyncUI();
+      showToast('Switched to Local Browser Mode.', 'yellow');
+      await syncVotes();
+    });
+
+    // Copy helper using textarea + document.execCommand('copy') for iframe/mobile safety
+    function copyTextFallback(text, successMsg) {
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'green');
+      } catch {
+        showToast('Please select and copy the text manually.', 'coral');
+      }
+      helper.remove();
+    }
+
+    els.copyScriptCodeBtn.addEventListener('click', () => {
+      copyTextFallback(els.appsScriptCode.textContent, 'Google Apps Script copied to clipboard! 📋');
+    });
+
+    els.copyShareLinkBtn.addEventListener('click', () => {
+      if (!state.apiUrl) {
+        showToast('Connect your Script URL first to generate a share link!', 'yellow');
+        return;
+      }
+      copyTextFallback(els.magicShareUrl.value, 'Magic WhatsApp Share Link copied! 🔗');
+    });
+
+    // Export CSV
+    els.exportCsvBtn.addEventListener('click', () => {
+      const headers = ['Name', 'Chosen Dates', 'Food Craving', 'Submitted At'];
+      const rows = state.votes.map((v) =>
+        [v.name, (v.dates || []).join(' | '), v.craving || '', v.createdAt]
+          .map((cell) => `"${String(cell).replace(/"/g, '""')}"`)
+          .join(',')
+      );
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `annual-feast-2026-votes.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded CSV of all Feast votes! 📥', 'green');
+    });
+
+    // Reset Demo Data
+    els.resetDemoBtn.addEventListener('click', () => {
+      if (state.apiUrl) {
+        showToast('Switch to Local Mode to reset demo votes.', 'yellow');
+        return;
+      }
+      state.customDateLabels = [];
+      saveCustomDates([]);
+      saveLocalVotes([...DEMO_VOTES]);
+      state.votes = [...DEMO_VOTES];
+      state.selectedDates.clear();
+      renderAll();
+      showToast('Starter demo votes restored! ↺', 'yellow');
+    });
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      state.apiUrl = resolveInitialApiUrl();
+      state.customDateLabels = loadCustomDates();
+      updateSyncUI();
+      syncVotes();
+    });
+  </script>
+</body>
+</html>
